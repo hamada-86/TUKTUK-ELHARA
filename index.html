@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>توك توك الحارة – ملك الشوارع</title>
+<meta name="claude:search" content="لعبة سباق أفقية بمنظور من خلف التوك توك في شوارع مصر الشعبية للموبايل. تلتقط الركاب وتوصلهم قبل انتهاء الوقت وتتفادى السيارات والعوائق وتجمع الأجرة وتطوّر التوك توك. رسوم كرتونية ملونة وأفق مدينة قاهرية، تشبه ألعاب السباق الكلاسيكية. فيها 20 مهمة وأربع مناطق تُفتح بالفلوس وكاميرا عالية وأخرى من داخل التوك توك.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{--bg:#1d1610;--pn:#3b2a1a;--ac:#ffc400;--tx:#fff;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);box-sizing:border-box;padding-top:var(--st);padding-bottom:var(--sb)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1610;--pn:#3b2a1a}}
+:root[data-theme=dark]{--bg:#1d1610;--pn:#3b2a1a}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+.h{position:fixed;left:calc(var(--sl) + 8px);right:calc(var(--sr) + 8px);top:calc(var(--st) + 6px);display:flex;gap:5px;align-items:center;direction:ltr}
+.chip{background:#000b;border-radius:14px;padding:3px 9px;display:flex;align-items:center;gap:5px;font-weight:700;min-height:30px}
+.chip img{height:22px}
+.bar{width:54px;height:10px;background:#555;border-radius:6px;overflow:hidden}.bar u{display:block;height:100%;width:100%;background:#4cd137}
+#pz,#cm,#mu{width:42px;height:42px;border:0;border-radius:50%;background:#000b;padding:7px;font-size:20px;color:#fff}#mu{margin-left:auto;margin-right:2px}#cm{margin-right:2px}#pz img{width:100%}
+#bn{position:fixed;left:0;right:0;top:calc(var(--st) + 46px);text-align:center;font-weight:700;font-size:15px;pointer-events:none}
+#bn span{background:#000c;border-radius:12px;padding:4px 12px;display:inline-block}
+#mm{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--st) + 84px);width:30%;height:10px;background:#000b;border-radius:6px}
+#mm u{position:absolute;top:-3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid #000}
+#mm .p{background:#fff}#mm .a{background:#ffc400}#mm .d{background:#2ecc71}
+.b{position:fixed;bottom:calc(var(--sb) + 10px);border:0;border-radius:50%;background:#000a;padding:0;touch-action:none;display:flex;align-items:center;justify-content:center}.b img{width:76%;pointer-events:none}
+#bl{left:calc(var(--sl) + 12px);width:72px;height:72px}#br{left:calc(var(--sl) + 94px);width:72px;height:72px}
+#bb{right:calc(var(--sr) + 102px);width:72px;height:72px}#bg{right:calc(var(--sr) + 12px);width:84px;height:84px}
+#bh{right:calc(var(--sr) + 24px);bottom:calc(var(--sb) + 104px);width:50px;height:50px}
+#ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000d;padding:calc(var(--st) + 6px) calc(var(--sr) + 12px) calc(var(--sb) + 6px) calc(var(--sl) + 12px);overflow:auto}
+#ui:empty{display:none}
+.pn{background:var(--pn);border:3px solid var(--ac);border-radius:18px;padding:12px 14px;max-width:720px;width:100%;text-align:center;max-height:100%;overflow:auto;box-sizing:border-box}
+.pn h2{margin:0 0 6px;color:var(--ac)}.pn p{margin:6px 0}
+.g2{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.row{display:flex;gap:6px;overflow-x:auto;padding:4px 0;touch-action:pan-x}
+.cd{flex:0 0 98px;background:#0005;border:2px solid #0000;border-radius:12px;padding:4px;font-size:12px;display:flex;flex-direction:column;gap:2px;align-items:center}.cd img{height:70px;object-fit:contain}.cd.on{border-color:var(--ac)}
+.k{display:block;width:100%;margin:7px 0 0;padding:11px;font:700 16px system-ui;border:0;border-radius:12px;background:var(--ac);color:#222}.k.s{background:#5c4630;color:#fff}
+.sel{display:flex;gap:6px;align-items:center;margin-top:7px}.sel button{flex:0 0 48px;padding:10px 0;border:0;border-radius:10px;background:#5c4630;color:#fff;font:700 16px system-ui}.sel span{flex:1;font-size:13px}#bn{left:calc(var(--sl) + 8px);right:auto;top:calc(var(--st) + 46px);max-width:34%;text-align:left;font-size:13px;opacity:.9}#bn span{padding:3px 9px}#mm{left:auto;right:calc(var(--sr) + 14px);transform:none;top:calc(var(--st) + 60px);width:10px;height:34vh}#mm u{top:auto;margin-left:0;left:-3px;margin-bottom:-8px}.mb{background:#5c4630;color:#fff;border:0;border-radius:10px;padding:2px 10px;font-size:18px;margin-right:6px}
+#rot{position:fixed;inset:0;z-index:9;background:#000f;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;font:700 24px system-ui;text-align:center}
+#rot i{font-size:64px;font-style:normal}
+
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="h" id="hud" hidden>
+ <div class="chip"><img data-i="coin"><b id="hm">0</b></div>
+ <div class="chip"><img data-i="fuel"><div class="bar"><u id="hf"></u></div></div>
+ <div class="chip">⏱ <b id="ht">0</b></div>
+ <div class="chip">👥 <b id="hr">0</b></div>
+ <button id="mu">🎵</button><button id="cm">🎥</button><button id="pz"><img data-i="pause"></button>
+</div>
+<div id="bn" hidden><span id="bt"></span></div>
+<div id="mm" hidden><u class="d" id="md"></u><u class="a" id="ma"></u><u class="p" id="mp"></u></div>
+<div id="ct" hidden>
+ <button class="b" id="bl" data-k="L"><img data-i="left"></button>
+ <button class="b" id="br" data-k="R"><img data-i="right"></button>
+ <button class="b" id="bb" data-k="B"><img data-i="brake"></button>
+ <button class="b" id="bg" data-k="G"><img data-i="gas"></button>
+ <button class="b" id="bh" data-k="H"><img data-i="horn"></button>
+</div>
+<div id="ui"></div>
+
+<script>
+'use strict';
+/* ===== 1) البيانات: عدّل هنا لإضافة تكاتك أو مناطق أو مهمات أو عوائق ===== */
+const IMG={"b_apt": "assets/images/b_apt.png", "b_bakery": "assets/images/b_bakery.png", "b_cafe": "assets/images/b_cafe.png", "b_grocery": "assets/images/b_grocery.png", "b_kiosk": "assets/images/b_kiosk.png", "b_mosque": "assets/images/b_mosque.png", "b_pink": "assets/images/b_pink.png", "b_veg": "assets/images/b_veg.png", "bench": "assets/images/bench.png", "bike": "assets/images/bike.png", "bin": "assets/images/bin.png", "brake": "assets/images/brake.png", "bump": "assets/images/bump.png", "cart": "assets/images/cart.png", "cat": "assets/images/cat.png", "coin": "assets/images/coin.png", "cone": "assets/images/cone.png", "crate": "assets/images/crate.png", "dog": "assets/images/dog.png", "fuel": "assets/images/fuel.png", "gas": "assets/images/gas.png", "hole": "assets/images/hole.png", "horn": "assets/images/horn.png", "jar": "assets/images/jar.png", "lamp": "assets/images/lamp.png", "left": "assets/images/left.png", "logo": "assets/images/logo.png", "o_bus": "assets/images/o_bus.png", "o_hatch": "assets/images/o_hatch.png", "o_pickup": "assets/images/o_pickup.png", "o_taxi": "assets/images/o_taxi.png", "p0": "assets/images/p0.png", "p1": "assets/images/p1.png", "p2": "assets/images/p2.png", "p3": "assets/images/p3.png", "p4": "assets/images/p4.png", "p5": "assets/images/p5.png", "palm": "assets/images/palm.png", "pause": "assets/images/pause.png", "plant": "assets/images/plant.png", "right": "assets/images/right.png", "sky": "assets/images/sky.jpg", "tk_b": "assets/images/tk_b.png", "tk_g": "assets/images/tk_g.png", "tk_old": "assets/images/tk_old.png", "tk_r": "assets/images/tk_r.png", "tk_y": "assets/images/tk_y.png", "tree": "assets/images/tree.png", "v_bus": "assets/images/v_bus.png", "v_donkey": "assets/images/v_donkey.png", "v_hatch": "assets/images/v_hatch.png", "v_moto": "assets/images/v_moto.png", "v_pickup": "assets/images/v_pickup.png", "v_taxi": "assets/images/v_taxi.png"};
+const TK=[ // i=الصورة p=السعر sp=معامل السرعة
+ {n:'التوك توك القديم',i:'tk_old',p:0,sp:1},
+ {n:'الأصفر',i:'tk_y',p:400,sp:1.1},
+ {n:'الأزرق',i:'tk_b',p:900,sp:1.2},
+ {n:'الأخضر',i:'tk_g',p:1500,sp:1.3},
+ {n:'الأحمر الفرعوني',i:'tk_r',p:2200,sp:1.4}];
+// المناطق: p=سعر الفتح | tint=لون الجو | g=ألوان الأرض | b=المباني المستخدمة (أرقام من BLD)
+const AR=[
+ {n:'الحارة',p:0,tint:'',g:['#caa06b','#8d6b45'],b:[0,1,2,3,4,5,6,7]},
+ {n:'السوق',p:500,tint:'#ff9a3c26',g:['#d1a064','#94693c'],b:[2,3,5,7,4]},
+ {n:'وسط البلد',p:1500,tint:'#7a3cff30',g:['#b99a82','#7d6459'],b:[0,1,6,0,1]},
+ {n:'الكورنيش ليلًا',p:3000,tint:'#0a165058',g:['#6f7a9a','#3d4666'],b:[6,0,1,4]}];
+const BLD=['b_apt','b_pink','b_grocery','b_bakery','b_cafe','b_veg','b_mosque','b_kiosk'];
+const DST=[['b_grocery','البقالة'],['b_bakery','الفرن البلدي'],['b_cafe','القهوة'],['b_veg','بائع الخضار'],['b_kiosk','الكشك'],['b_mosque','المسجد'],['b_apt','العمارة'],['b_pink','البيت الوردي']];
+// 20 مهمة متدرجة: from/to = متر الراكب والوجهة | sf/st = جهة الرصيف (1 يمين) | t = الوقت | pay = الأجرة | a = المنطقة | lv = الصعوبة
+const M=Array.from({length:20},(_,i)=>{const d=DST[(i*3+1)%8],f=70+i*37%70,o=f+300+i*38;return{n:'مشوار '+(i+1)+': '+d[1],who:'p'+i%6,shop:d[0],sn:d[1],from:f,to:o,sf:i%2?-1:1,st:i>>1&1?1:-1,t:Math.round(o/(14+i*.26)+8),pay:80+i*40,a:i/5|0,lv:i}});
+// العوائق: [الصورة, العرض بالمتر, النوع] s=يبطّئ (على الأرض) h=اصطدام p=مخلوق حي (الكلاكس يطرده)
+const OB=[['hole',1.8,'s'],['bump',3,'s'],['crate',1.1,'h'],['cone',.6,'h'],['bin',.9,'h'],['dog',1.2,'p'],['cat',.8,'p'],['cart',1.8,'h'],['bike',.9,'h']];
+const VH=[['v_bus',2.1],['v_taxi',1.9],['v_hatch',1.7],['v_pickup',2.1],['v_moto',1.1],['v_donkey',2.3],['tk_y',1.5],['tk_b',1.5],['tk_g',1.5],['tk_old',1.5]]; // سيارات وتكاتك الشارع
+const DEC=[['palm',3.2],['tree',4.2],['lamp',1.1],['plant',1.6],['bench',2],['jar',1.2],['p3',.75],['p4',.8],['p5',.8]]; // زينة ومارة الرصيف
+const CAMS=[ // الكاميرا: ch=ارتفاعها | zp=بُعدها خلف التوك توك | ff=التقريب | hy=مكان الأفق | in=من داخل التوك توك (زر 🎥 يبدّل بينها)
+ {n:'عالية جدًا',ch:5.4,zp:18,ff:2.6,hy:0},{n:'عالية',ch:4.5,zp:15,ff:2.25,hy:.1},{n:'قريبة',ch:3.3,zp:12,ff:1.9,hy:.26},{n:'من داخل التوك توك',ch:1.25,zp:0,ff:.95,hy:.42,in:1}];
+const OV=['o_bus','o_taxi','o_hatch','o_pickup'].filter(k=>IMG[k]); // سيارات قادمة من الأمام: تظهر تلقائيًا من المهمة 6 لو أضفت صورها
+
+/* ===== 2) الحفظ في الهاتف ===== */
+let S={money:0,own:[0],sel:0,up:{s:0,c:0,f:0},m:0,best:0,ar:[0],cam:0,rides:0};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('tuktuk')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tuktuk',JSON.stringify(S))}catch(e){}};
+const fmax=()=>100+25*S.up.f;
+
+/* ===== 3) الصوت: مصنَّع بالكود، ويُستبدل بملفات assets/sounds/*.mp3 إن وُجدت ===== */
+let AC,MG,EO,EG,mute=0;
+const A={};['horn','coin','win','hit'].forEach(n=>{const a=new Audio('assets/sounds/'+n+'.mp3');a.oncanplaythrough=()=>a.ok=1;A[n]=a});
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.connect(AC.destination)}if(AC.state=='suspended')AC.resume();return AC}
+function tone(f,d,ty='sine',g=.12,t=0,f2){const c=ac(),n=c.currentTime+t,o=c.createOscillator(),a=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,n);f2&&o.frequency.linearRampToValueAtTime(f2,n+d);a.gain.setValueAtTime(g,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a);a.connect(MG);o.start(n);o.stop(n+d)}
+const SFX={horn:()=>{tone(420,.4,'square',.1);tone(530,.4,'square',.08)},coin:()=>{tone(988,.1,'square',.07);tone(1319,.3,'square',.07,.09)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.15,i*.13)),hit:()=>tone(140,.25,'sawtooth',.18,0,40)};
+function play(n){if(mute)return;const a=A[n];if(a&&a.ok){a.currentTime=0;a.play().catch(()=>{})}else SFX[n]()}
+function startAudio(){if(EO)return;const c=ac();
+ EO=c.createOscillator();EO.type='sawtooth';EG=c.createGain();EG.gain.value=0;const f=c.createBiquadFilter();f.frequency.value=380;EO.connect(f);f.connect(EG);EG.connect(MG);EO.start();
+ const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=c.createBufferSource();s.buffer=b;s.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;const sg=c.createGain();sg.gain.value=.012;s.connect(bp);bp.connect(sg);sg.connect(MG);s.start();
+ (function hn(){setTimeout(()=>{if(!mute&&G&&G.run&&!paused)tone(360+Math.random()*100,.22,'square',.015);hn()},3500+Math.random()*5000)})()}
+
+
+/* ===== 4) الإعداد والرسم: منظور الطريق ===== */
+const $=i=>document.getElementById(i),cv=$('c'),cx=cv.getContext('2d'),IM={},K={};
+let W,H,dpr,HY,FF,CH=3.3,ZP=12,CZ=0,CX=0,G=null,paused=0,T=0,last=0,DEMO,FS=0;
+// منحنيات الطريق: cur = الانحناء عند المسافة z، وoffs يحسب إزاحة الطريق جانبيًا لكل متر أمام الكاميرا (تراكم مزدوج)
+const OF=[],cur=z=>G?G.am*(Math.sin(z*.011+G.p1)*.7+Math.sin(z*.027+G.p2)*.3)*Math.min(1,Math.max(0,z)/80):0;
+function offs(){let x=0,v=0;for(let i=0;i<=FAR+2;i++){OF[i]=x;v+=cur(CZ+i);x+=v}}
+const off=d=>{d=Math.min(d,FAR+1.99);const i=d|0;return OF[i]+(OF[i+1]-OF[i])*(d-i)};
+const FAR=140,R=4.2,LN=[-2.8,0,2.8],ZX={1:3,'-1':-3},SX={1:5.7,'-1':-5.7},BX={1:11.5,'-1':-11.5};
+function rs(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=Math.min(innerHeight,W*.62);cv.width=W*dpr;cv.height=innerHeight*dpr} // لو الشاشة رأسية يُرسم المشهد بنسبة أفقية في أعلاها
+addEventListener('resize',rs);rs();S.best=Math.max(S.best,S.m);if(S.cv!=5){S.cam=0;S.cv=5} // الكاميرا الافتراضية الجديدة الأعلى
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+const txt=(s,x,y,z=24)=>{cx.font='bold '+z+'px system-ui';cx.textAlign='center';cx.lineWidth=5;cx.strokeStyle='#000';cx.strokeText(s,x,y);cx.fillStyle='#fff';cx.fillText(s,x,y)};
+const inr=e=>e.z>CZ+.8&&e.z<CZ+FAR;
+function world(r,L,a){const sc=[],b=AR[a].b; // مباني الجانبين وزينة الرصيف
+ for(let z=-20;z<L+140;z+=7)for(const d of[-1,1])sc.push({k:BLD[b[r()*b.length|0]],x:d*(11.6+r()*1.4),z:z+(d>0?3.5:0)+r()*2,w:6.2+r()*1.4});
+ for(let z=-10;z<L+140;z+=8+r()*5)for(const d of[-1,1]){const p=DEC[r()*DEC.length|0];sc.push({k:p[0],x:d*(5.3+r()*1.9),z,w:p[1]})}
+ return sc}
+function zone(x,z,col,p){const d=z-CZ;if(d<1.5||d>FAR)return;const s=FF/d,rx=1.5*s,ry=Math.max(2,rx*CH/d);
+ cx.save();cx.translate(W/2+(x+off(d)-CX)*s,HY+CH*s);cx.beginPath();cx.ellipse(0,0,rx,ry,0,0,7);cx.fillStyle=col+'66';cx.fill();cx.lineWidth=Math.max(2,s*.1);cx.strokeStyle=col;cx.setLineDash([s*.4,s*.3]);cx.stroke();
+ if(p>0){cx.setLineDash([]);cx.beginPath();cx.ellipse(0,0,rx*1.15,ry*1.15,0,-1.57,-1.57+6.28*p);cx.lineWidth=Math.max(3,s*.16);cx.strokeStyle='#fff';cx.stroke()}cx.restore()}
+function mk(s,x,z,h){const d=z-CZ;if(d<2||d>FAR)return;const q=FF/d;txt(s,W/2+(x+off(d)-CX)*q,HY+CH*q-h*q,Math.max(15,Math.min(30,q*.9)))}
+// يرسم عنصرًا واقفًا على الأرض بحجم يتناسب عكسيًا مع بُعده؛ لو الصورة ناقصة يرسم مربعًا مؤقتًا
+function item(e){const d=e.z-CZ,s=FF/d,sx=W/2+(e.x+off(d)-CX)*s,sy=HY+CH*s-(e.h||0)*s;
+ if(e.pl){const g=G,pw=1.5*s,i=IM[TK[S.sel].i],ok=i&&i.naturalWidth,ph=ok?pw*i.naturalHeight/i.naturalWidth:pw,by=sy+Math.sin(T*30)*Math.min(1.5,Math.abs(g.v)/8);
+  cx.fillStyle='#0006';cx.beginPath();cx.ellipse(sx,sy,pw*.62,pw*.12,0,0,7);cx.fill();
+  cx.save();cx.translate(sx,by);cx.rotate(g.vx*.012);if(ok)cx.drawImage(i,-pw/2,-ph,pw,ph);else{cx.fillStyle='#fc0';cx.fillRect(-pw/2,-pw,pw,pw)}cx.restore();return}
+ const i=IM[e.k],ok=i&&i.naturalWidth,pw=e.w*s;let ph=ok?pw*i.naturalHeight/i.naturalWidth:pw;if(e.fl)ph=Math.max(3,pw*.7*CH/d);
+ cx.globalAlpha=(e.d==1&&e.e!='s'?.4:e.cd>0?.6:1)*Math.min(1,(FAR-d)/12);const y0=e.fl?sy-ph/2:sy-ph;
+ if(ok)cx.drawImage(i,sx-pw/2,y0,pw,ph);else{cx.fillStyle='#fc0';cx.fillRect(sx-pw/2,y0,pw,ph)}cx.globalAlpha=1}
+// القيادة من داخل التوك توك: إطار الزجاج والتابلوه والمقود (يلف مع التوجيه). لو وُجدت صورة cockpit تُستخدم بدل الرسم
+function cockpit(g){
+ if(IM.cockpit&&IM.cockpit.naturalWidth){cx.drawImage(IM.cockpit,0,0,W,H);return}
+ const u=H/360,a=g.vx*.07,sp=Math.min(1,Math.abs(g.v)/((24+2.6*S.up.s)*TK[S.sel].sp));
+ cx.fillStyle='#17130f';cx.fillRect(0,0,W,H*.09);cx.fillStyle='#f1c40f';cx.fillRect(0,H*.09,W,H*.012);cx.fillStyle='#17130f';
+ for(const d of[0,1]){cx.beginPath();cx.moveTo(d?W:0,0);cx.lineTo(d?W*.91:W*.09,0);cx.lineTo(d?W*.95:W*.05,H*.64);cx.lineTo(d?W:0,H*.72);cx.fill()}
+ for(const d of[.07,.93]){cx.fillStyle='#222';cx.beginPath();cx.ellipse(W*d,H*.44,16*u,22*u,0,0,7);cx.fill();cx.fillStyle='#9ec3d8';cx.beginPath();cx.ellipse(W*d,H*.44,12*u,18*u,0,0,7);cx.fill()}
+ cx.fillStyle='#1c1814';cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,H*.82);cx.quadraticCurveTo(W/2,H*.66,W,H*.82);cx.lineTo(W,H);cx.fill();
+ cx.fillStyle='#111';cx.beginPath();cx.arc(W/2,H*.82,34*u,0,7);cx.fill();cx.strokeStyle='#f1c40f';cx.lineWidth=3*u;cx.stroke();
+ cx.save();cx.translate(W/2,H*.82);cx.rotate(-2.2+sp*4.4);cx.fillStyle='#ff3b30';cx.fillRect(-2*u,-28*u,4*u,30*u);cx.restore();
+ cx.save();cx.translate(W/2,H*.95);cx.rotate(a);cx.fillStyle='#b9c0c7';cx.fillRect(-W*.19,-6*u,W*.38,12*u);cx.fillStyle='#0d0d0d';cx.fillRect(-W*.22,-10*u,W*.05,20*u);cx.fillRect(W*.17,-10*u,W*.05,20*u);cx.restore()}
+function draw(){
+ const g=G||{x:0,z:(T*14)%380,v:0,vx:0,sh:0},sc=G?G.sc:DEMO,c=CAMS[S.cam],a=AR[G?G.m.a:0],sh=g.sh?(Math.random()-.5)*30*g.sh:0;
+ CH=c.ch;ZP=c.zp;HY=H*c.hy;FF=H*c.ff;CZ=g.z-ZP;offs();CX=g.x*(c.in?1:.6)+off(ZP);
+ cx.setTransform(dpr,0,0,dpr,sh*dpr,sh*dpr);cx.fillStyle='#1d1610';cx.fillRect(-9,-9,W+18,innerHeight+18);
+ cx.save();cx.beginPath();cx.rect(0,0,W,H);cx.clip();
+ cx.fillStyle='#f4c690';cx.fillRect(-20,-20,W+40,HY+20);
+ const sk=IM.sky;if(sk&&sk.naturalWidth){const th=Math.max(HY*1.2,H*.16),tw=th*sk.naturalWidth/sk.naturalHeight,o=-CX*9-(g.sk||0);for(let k=Math.floor(-o/tw);k*tw+o<W;k++){const x0=k*tw+o;cx.save();if(k&1){cx.translate(x0+tw,0);cx.scale(-1,1);cx.drawImage(sk,0,HY-th,tw+1,th)}else cx.drawImage(sk,x0,HY-th,tw+1,th);cx.restore()}} // الأفق: نكرر الصورة مع قلب كل قطعة ثانية فلا تظهر فواصل
+ const GR=cx.createLinearGradient(0,HY,0,H);GR.addColorStop(0,a.g[0]);GR.addColorStop(1,a.g[1]);cx.fillStyle=GR;cx.fillRect(-20,HY,W+40,H-HY+20);
+ for(let y=Math.ceil(HY)+2;y<H;y+=2){const s=(y-HY)/CH,dd=FF/s,zw=dd>150?0:dd+CZ,o=off(dd),X=x=>W/2+(x+o-CX)*s; // كل صف شاشة = مسافة أبعد: رصيف ثم رصيف أصفر وأسود ثم أسفلت وخطوط
+  cx.fillStyle=(zw/6|0)&1?'#b7b1a3':'#aea898';cx.fillRect(X(-R-3.4),y,(2*R+6.8)*s,2);
+  cx.fillStyle=(zw/2|0)&1?'#f1c40f':'#2a2a2a';cx.fillRect(X(-R-.35),y,(2*R+.7)*s,2);
+  cx.fillStyle=(zw/5|0)&1?'#4d4d53':'#46464b';cx.fillRect(X(-R),y,2*R*s,2);
+  if((zw/3|0)&1){cx.fillStyle='#f5f5f0';cx.fillRect(X(-1.4)-.07*s,y,.14*s,2);cx.fillRect(X(1.4)-.07*s,y,.14*s,2)}}
+ const L2=sc.filter(inr),m=G&&g.m;
+ if(G){g.ph=='pick'?zone(ZX[m.sf],m.from,'#ffc400',g.hold/.8):zone(ZX[m.st],m.to,'#2ecc71',g.hold/.8);
+  for(const e of g.ob)if(inr(e))L2.push(e);for(const e of g.vh)if(inr(e))L2.push(e);for(const e of g.pk)if(!e.d&&inr(e))L2.push(e);
+  if(g.ph=='pick')L2.push({k:m.who,x:SX[m.sf],z:m.from,w:.8});
+  L2.push({k:m.shop,x:BX[m.st],z:m.to,w:7.5});if(!c.in)L2.push({pl:1,x:g.x,z:g.z})}
+ L2.sort((p,q)=>q.z-p.z);for(const e of L2)item(e);
+ if(G){if(g.ph=='pick')mk('🙋',SX[m.sf],m.from,2.6);mk(g.ph=='drop'?'📍 '+m.sn:m.sn,BX[m.st],m.to,9)}
+ if(a.tint){cx.fillStyle=a.tint;cx.fillRect(-20,-20,W+40,H+40)}
+ if(c.in&&G)cockpit(g);
+ cx.restore()}
+
+/* ===== 5) منطق اللعب ===== */
+const pop=t=>{if(G){G.tx=t;G.pt=2.4}};
+function begin(){
+ const m=M[S.m],r=rng(S.m*97+13),L=m.to+150,lv=m.lv,oc=+(OV.length>0&&m.lv>1),ob=[],vh=[],pk=[],gp=Math.max(10,18-lv*.35),nz=z=>Math.abs(z-m.from)<14||Math.abs(z-m.to)<14;
+ if(!S.ar.includes(m.a))return gar();
+ for(let z=40;z<L;z+=gp+r()*gp){if(nz(z))continue;const o=OB[r()*OB.length|0];ob.push({k:o[0],w:o[1],e:o[2],x:LN[r()*3|0]+(r()-.5),z,d:0,fl:o[2]=='s'})}
+ if(lv>1)for(let z=90;z<L-40;z+=70+r()*50){if(nz(z))continue;const s=r()<.5?-1:1;ob.push({k:'p'+(3+(r()*3|0)),w:.75,e:'p',x:s*5.3,z,d:0,cr:s})} // مشاة يعبرون الطريق
+ for(let z=70;z<L;z+=Math.max(18,36-lv)+r()*30){const v=VH[r()*VH.length|0];vh.push({k:v[0],w:v[1],x:LN[oc+(r()*(3-oc)|0)],z,vz:5+r()*7,cd:0})}
+ if(oc)for(let z=90;z<L;z+=Math.max(40,100-lv*3)+r()*50)vh.push({k:OV[r()*OV.length|0],w:1.9,x:-2.8,z,vz:-(9+r()*6),cd:0}); // قادمة من الأمام في الحارة الشمال
+ for(let z=50;z<L-30;z+=40+r()*30){if(nz(z))continue;const x=LN[r()*3|0];for(let j=0;j<5;j++)pk.push({k:'coin',w:.7,x,z:z+j*2.2,h:.5,c:1,d:0})} // خطوط عملات
+ for(let z=110;z<L;z+=150+r()*60)pk.push({k:'fuel',w:1,x:LN[r()*3|0],z,h:.5,c:2,d:0}); // بنزين
+ G={m,ob,vh,pk,sc:world(r,L,m.a),L,x:0,z:0,v:0,vx:0,fuel:fmax(),t:m.t,ph:'pick',hold:0,run:1,sh:0,pt:0,tx:'',cn:0,am:.0012+lv*.00012,p1:r()*6.28,p2:r()*6.28,sk:0};
+ $('ma').style.display='';$('ma').style.bottom=m.from/L*100+'%';$('md').style.bottom=m.to/L*100+'%';
+ paused=0;ui('');pop('🛺 '+m.n+' — '+AR[m.a].n)}
+function hit(e){const g=G;if(e=='s'){g.v*=.5;g.sh=.15}else{g.v=Math.min(g.v,2);g.sh=.3;if(e=='p'){S.money=Math.max(0,S.money-10);pop('🐾 احترس! -10 ج')}else g.fuel-=3}play('hit')}
+function horn(){play('horn');if(G)G.ob.forEach(o=>{if(o.e=='p'&&!o.d&&o.z>G.z&&o.z-G.z<25)o.d=2})}
+function upd(dt){
+ const g=G,m=g.m,mv=(24+2.6*S.up.s)*TK[S.sel].sp,ax=(K.R?1:0)-(K.L?1:0);
+ if(K.G&&g.fuel>0)g.v+=14*dt;else if(!K.B){if(Math.abs(g.v)>.4)g.v-=Math.sign(g.v)*6*dt;else g.v=0}
+ if(K.B){if(g.v>.3){g.v-=32*dt;g.rv=0}else{g.rv=(g.rv||0)+dt;if(g.rv>.25)g.v-=14*dt}}else g.rv=0; // فرامل ثم رجوع للخلف
+ g.v=Math.max(-10,Math.min(g.v,mv));
+ g.vx=ax*(4.6+.8*S.up.c)*(.35+.65*Math.min(1,Math.abs(g.v)/6)); // التحكم يزيد سرعة الانعطاف
+ g.x=Math.max(-3.5,Math.min(3.5,g.x+(g.vx-cur(g.z)*g.v*g.v*.8)*dt));g.z+=g.v*dt;g.sk+=cur(g.z)*g.v*dt*600; // قوة الطرد في المنحنى تزحزحك للخارج
+ g.fuel-=Math.max(0,g.v)*dt*.08;g.t-=dt;g.sh=Math.max(0,g.sh-dt);g.pt-=dt;
+ if(g.t<=0)return fin(0,'انتهى الوقت ⏰');
+ if(g.fuel<=0&&g.v<.5)return fin(0,'خلص البنزين ⛽');
+ const s=g.ph=='pick'?m.sf:m.st,zz=g.ph=='pick'?m.from:m.to; // التقاط الراكب والتوصيل: قف داخل الدائرة
+ if(Math.abs(g.z-zz)<5&&Math.abs(g.x-ZX[s])<1.8&&Math.abs(g.v)<3.5)g.hold+=dt;else g.hold=Math.max(0,g.hold-2*dt);
+ if(g.hold>=.8){g.hold=0;if(g.ph=='pick'){g.ph='drop';$('ma').style.display='none';play('coin');pop('✅ ركب! وصّله '+m.sn)}else return fin(1)}
+ for(const o of g.ob){if(o.d==2)o.x+=(o.x<0?-1:1)*3*dt;
+  if(o.cr&&!o.d&&o.z-g.z<45&&o.z>g.z-4){o.x-=o.cr*1.8*dt;if(o.x*o.cr<-5.3)o.cr=0}
+  if(o.d||Math.abs(o.z-g.z)>3)continue;
+  if(Math.abs(o.z-g.z)<.9&&Math.abs(o.x-g.x)<(o.w+1.3)*.42){o.d=1;hit(o.e)}}
+ for(const c of g.vh){c.z+=c.vz*dt;c.cd-=dt;if(c.cd<=0&&Math.abs(c.z-g.z)<1.8&&Math.abs(c.x-g.x)<(c.w+1.3)*.42){c.cd=1.2;hit('h');if(c.vz<0){g.fuel-=4;g.sh=.5}}}
+ for(const c of g.pk){if(c.d||Math.abs(c.z-g.z)>1.2||Math.abs(c.x-g.x)>1.2)continue;c.d=1;play('coin');
+  if(c.c==1){S.money+=2;g.cn++}else{g.fuel=Math.min(fmax(),g.fuel+25);pop('⛽ +25 بنزين')}}
+}
+function hud(){const g=G,m=g.m,d=Math.round((g.ph=='pick'?m.from:m.to)-g.z);
+ $('hm').textContent=S.money;$('hf').style.width=Math.max(0,g.fuel/fmax()*100)+'%';$('ht').textContent=Math.ceil(g.t);$('hr').textContent=S.rides;
+ $('mp').style.bottom=Math.max(0,Math.min(100,g.z/g.L*100))+'%';
+ $('bt').textContent=g.pt>0?g.tx:d<-6?'فاتك! امسك الفرامل للرجوع للخلف ↩':(g.ph=='pick'?'🙋 الراكب بعد ':'📍 '+m.sn+' بعد ')+Math.max(0,d)+' م'}
+function fin(ok,why){const g=G,m=g.m;g.run=0;let h;
+ if(ok){const r=g.t/m.t,st=r>.45?3:r>.2?2:1,tip=st*15,fc=Math.round((fmax()-g.fuel)*.3),net=m.pay+tip-fc,last=S.m==19;
+  S.money=Math.max(0,S.money+net);S.rides++;if(S.m==S.best&&S.best<19)S.best++;S.m=Math.min(19,S.m+1);save();play('win');
+  h='<h2>🎉 وصّلت الراكب!</h2><div style="font-size:34px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><p>الأجرة '+m.pay+' + بقشيش '+tip+' − بنزين '+fc+' = <b>'+net+' ج</b><br>🪙 جمعت '+g.cn+' عملة (+'+g.cn*2+' ج)</p>'+(last?'<p>🎊 خلّصت كل الـ20 مهمة!</p>':'')}
+ else{save();play('hit');h='<h2>😵 '+why+'</h2><p>حاول تاني، الراكب لسه مستنيك</p>'}
+ ui(h+'<button class="k" data-a="gar">الجراج والتطوير 🔧</button>')}
+
+/* ===== 6) الشاشات ===== */
+function ui(h){$('ui').innerHTML=h?'<div class="pn">'+h+'</div>':'';const on=!h&&G&&G.run;['hud','bn','mm','ct'].forEach(i=>$(i).hidden=!on)}
+function menu(){ui('<img src="'+IMG.logo+'" style="max-height:48vh;max-width:70%"><p style="font-size:13px;line-height:1.5">قف داخل الدائرة الصفراء ليركب الراكب ثم الخضراء قدّام المحل. اجمع العملات والبنزين وخد بالك من المنحنيات والعوائق. الكلاكس يطرد الحيوانات والمشاة. الأفضل تلف الموبايل أفقيًا 🔄</p><button class="k" data-a="gar">ابدأ ▶</button>')}
+const UP=[['s','السرعة'],['c','التحكم'],['f','سعة البنزين']],UC=[150,300,500];
+function gar(){const m=M[S.m],a=AR[m.a],lk=!S.ar.includes(m.a);
+ ui('<div class="g2"><div><h2>الجراج 🔧 <button class="mb" data-a="sng">🎵</button></h2><div style="font-size:20px"><img src="'+IMG.coin+'" height="22"> '+S.money+' ج</div><div class="row">'+
+ TK.map((t,i)=>'<div class="cd'+(S.sel==i?' on':'')+'" data-t="'+i+'"><img src="'+IMG[t.i]+'"><b>'+t.n+'</b><span>'+(S.own.includes(i)?S.sel==i?'✔ مستخدم':'اختيار':t.p+' ج')+'</span></div>').join('')+'</div></div><div>'+
+ UP.map(([k,n])=>'<button class="k s" data-u="'+k+'">'+n+' '+S.up[k]+'/3 '+(S.up[k]<3?'— ترقية '+UC[S.up[k]]+' ج':'(أقصى)')+'</button>').join('')+
+ '<div class="sel"><button data-a="pv">◀</button><span>'+m.n+'<br>'+a.n+' — '+(S.m+1)+'/20</span><button data-a="nx">▶</button></div>'+
+ (lk?'<button class="k" data-a="unl">🔒 افتح '+a.n+' بـ '+a.p+' ج</button>':'<button class="k" data-a="go">ابدأ المهمة ▶</button>')+'</div></div>')}
+function pz(){if(!G||!G.run||paused)return;paused=1;ui('<h2>⏸ إيقاف مؤقت</h2><button class="k" data-a="res">استمرار ▶</button><button class="k s" data-a="mute">'+(mute?'🔇 الصوت مقفول':'🔊 الصوت شغال')+'</button><button class="k s" data-a="sng">🎵 الأغاني</button><button class="k s" data-a="gar">إنهاء المشوار والرجوع للجراج</button>')}
+function fs(){if(FS)return;FS=1;try{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen).call(e).then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(x){}} // يحاول ملء الشاشة وتثبيت الوضع الأفقي
+$('ui').onclick=e=>{const b=e.target.closest('[data-a],[data-t],[data-u],[data-s]');if(!b)return;const d=b.dataset;startAudio();fs();if(!MI){MI=1;music(S.mu==null?0:S.mu)}
+ if(d.a=='go')begin();
+ else if(d.a=='gar'){paused=0;if(G)G.run=0;gar()}
+ else if(d.a=='res'){paused=0;ui('')}
+ else if(d.a=='mute'){mute^=1;MG&&(MG.gain.value=mute?0:1);if(au)au.muted=!!mute;paused=0;pz()}
+ else if(d.a=='pv'){S.m=Math.max(0,S.m-1);gar()}
+ else if(d.a=='nx'){S.m=Math.min(S.best,S.m+1);gar()}
+ else if(d.a=='unl'){const a=AR[M[S.m].a];if(S.money>=a.p){S.money-=a.p;S.ar.push(M[S.m].a);play('coin');save();gar()}else b.textContent='💸 ناقصك فلوس'}
+ else if(d.a=='sng'){songs()}
+ else if(d.a=='bk'){paused=0;G&&G.run?pz():gar()}
+ else if(d.s!=null){music(+d.s);songs()}
+ else if(d.t!=null){const i=+d.t,t=TK[i];if(S.own.includes(i))S.sel=i;else if(S.money>=t.p){S.money-=t.p;S.own.push(i);S.sel=i;play('coin')}else{(b.querySelector('span')||b).textContent='💸 ناقصك فلوس';return}save();gar()}
+ else if(d.u){const k=d.u,c=UC[S.up[k]];if(c&&S.money>=c){S.money-=c;S.up[k]++;play('coin');save();gar()}else b.textContent='💸 ناقصك فلوس أو وصلت للأقصى'}};
+$('cm').onpointerdown=e=>{e.preventDefault();S.cam=(S.cam+1)%CAMS.length;save();pop('🎥 '+CAMS[S.cam].n)}; // تبديل الكاميرا: عالية ⇄ من داخل التوك توك
+
+/* ===== 7) الموسيقى: ألحان أصلية مصنَّعة بالكود + أغانيك من الموبايل أو من assets/music ===== */
+const SONGS=[]; // أضف هنا مسارات أغانيك مثل 'assets/music/song1.mp3' (للنسخة المحمّلة)
+const US=SONGS.map(p=>({n:'🎧 '+p.split('/').pop().replace(/\.[^.]+$/,''),u:p}));
+const MUS=[ // sc=السلم (هيجاز/نهاوند) | rt=النغمة الأساسية | dr=الإيقاع (D=دم T=تك) | bs=درجات الباص | sd=بذرة اللحن
+ {n:'🎶 شعبي بلدي',bpm:98,sc:[0,1,4,5,7,8,10],rt:146.8,dr:'DT.TD.T.',bs:[0,0,4,0],ld:'sawtooth',sd:7},
+ {n:'🎶 مهرجان',bpm:132,sc:[0,1,4,5,7,8,10],rt:164.8,dr:'D.TTD.T.D.TTD.TD',bs:[0,0,3,4],ld:'square',sd:11},
+ {n:'🎶 نهاوند هادي',bpm:80,sc:[0,2,3,5,7,8,10],rt:110,dr:'D..T..T.',bs:[0,5,3,4],ld:'triangle',sd:5}];
+let mi=-1,mT=0,mS=0,mN=0,au=null,MI=0,NB;
+function noise(o,d,g,f){const c=ac(),n=c.currentTime+o;NB=NB||(()=>{const b=c.createBuffer(1,c.sampleRate,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;return b})();
+ const s=c.createBufferSource(),h=c.createBiquadFilter(),v=c.createGain();s.buffer=NB;h.type='highpass';h.frequency.value=f;v.gain.setValueAtTime(g,n);v.gain.exponentialRampToValueAtTime(.001,n+d);s.connect(h);h.connect(v);v.connect(MG);s.start(n);s.stop(n+d)}
+function beat(t,mel,s,w){if(mute)return;const c=ac(),o=w-c.currentTime,p=t.dr[s%t.dr.length],f=k=>t.rt*Math.pow(2,(t.sc[k%7]+12*(k/7|0))/12);
+ if(p=='D')tone(130,.22,'sine',.22,o,48);else if(p=='T')noise(o,.07,.12,2500);
+ if(s%2==0)tone(f(t.bs[(s>>3)%4])/2,.28,'triangle',.16,o);
+ const k=mel[s%32];if(k>=0)tone(f(k),.26,t.ld,.045,o)}
+function music(i){clearInterval(mT);if(au){au.pause();au=null}
+ if(i<0||i>=MUS.length+US.length){mi=-1;S.mu=-1;save();return}
+ mi=i;
+ if(i<MUS.length){S.mu=i;save();const t=MUS[i],c=ac(),r=rng(t.sd),mel=[];let d=3;for(let k=0;k<32;k++){d=Math.max(0,Math.min(13,d+(r()*5|0)-2));mel.push(r()<.7?d:-1)} // لحن من 32 خطوة يتكرر
+  mS=0;mN=c.currentTime+.1;mT=setInterval(()=>{if(mN<c.currentTime-.2)mN=c.currentTime+.05;while(mN<c.currentTime+.25){beat(t,mel,mS++,mN);mN+=30/t.bpm}},40)}
+ else{au=new Audio(US[i-MUS.length].u);au.volume=.7;au.muted=!!mute;au.onended=()=>music(mi+1>=MUS.length+US.length?-1:mi+1);au.play().catch(()=>pop('⚠️ المتصفح منع تشغيل الأغنية'))}}
+const mname=()=>mi<0?'بدون موسيقى':(MUS[mi]||US[mi-MUS.length]).n;
+function songs(){ui('<h2>🎵 الأغاني</h2><div class="g2">'+[...MUS,...US].map((t,i)=>'<button class="k'+(mi==i?'':' s')+'" data-s="'+i+'">'+(mi==i?'▶ ':'')+t.n+'</button>').join('')+'<button class="k s" data-s="-1">⏹ بدون موسيقى</button></div><label class="k s" style="text-align:center">📂 أضف أغانيك من الموبايل<input id="sf" type="file" accept="audio/*" multiple hidden></label><button class="k" data-a="bk">رجوع</button>')}
+$('ui').onchange=e=>{if(e.target.id=='sf'&&e.target.files.length){const n=US.length;for(const f of e.target.files)US.push({n:'🎧 '+f.name.replace(/\.[^.]+$/,''),u:URL.createObjectURL(f)});music(MUS.length+n);songs()}};
+$('mu').onpointerdown=e=>{e.preventDefault();startAudio();const n=MUS.length+US.length;music(mi+1>=n?-1:mi+1);pop('🎵 '+mname())}; // زر 🎵 في الشاشة: الأغنية التالية
+/* ===== 7) التحكم باللمس والكيبورد ===== */
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
+ b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}K[k]=1;startAudio();k=='H'&&horn()};
+ b.onpointerup=b.onpointercancel=()=>K[k]=0;b.oncontextmenu=e=>e.preventDefault()});
+$('pz').onpointerdown=e=>{e.preventDefault();pz()};
+const KM={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'G',ArrowDown:'B',' ':'H',a:'L',d:'R',w:'G',s:'B'};
+addEventListener('keydown',e=>{const k=KM[e.key];if(k){if(k=='H'&&!K.H)horn();K[k]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{const k=KM[e.key];if(k)K[k]=0});
+document.addEventListener('visibilitychange',()=>document.hidden&&pz());
+
+
+/* ===== 8) الحلقة الرئيسية والتشغيل ===== */
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;
+ if(G&&G.run&&!paused){upd(dt);if(G.run)hud()}
+ draw();
+ if(EO){EG.gain.value=G&&G.run&&!paused&&!mute?.05:0;EO.frequency.value=50+(G?Math.abs(G.v):0)*2.2}}
+DEMO=world(rng(5),380,0);
+Promise.all(Object.keys(IMG).map(k=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=IMG[k];IM[k]=i}))).then(()=>{
+ document.querySelectorAll('[data-i]').forEach(e=>e.src=IMG[e.dataset.i]||'');menu();requestAnimationFrame(loop)});
+</script>
+</body>
+</html>
